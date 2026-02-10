@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+margin:0;height:100vh;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;justify-content:center;align-items:center;
+font-family:'Segoe UI',sans-serif;color:#fff;text-align:center;overflow:hidden}
+.card{
+background:rgba(255,255,255,0.18);
+padding:40px;border-radius:22px;
+backdrop-filter:blur(10px);
+box-shadow:0 25px 45px rgba(0,0,0,0.3);
+max-width:420px}
+button{
+padding:12px 30px;margin:10px;border:none;border-radius:30px;
+font-size:1rem;cursor:pointer;transition:0.3s}
+.yes{background:#fff;color:#ff4d6d;font-weight:bold}
+.yes:hover{transform:scale(1.1)}
+.no{background:#ff4d6d;color:#fff}
+#msg{margin-top:20px;font-size:1.3rem}
+.hidden{display:none}
+.heart{position:absolute;font-size:20px;animation:float 6s linear infinite}
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-10vh);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="card" id="question">
+<h1>Hey My Love ❤️</h1>
+<p>I have one very important question…</p>
+<h2>Will you be my Valentine? 🌹</h2>
+
+<button class="yes" onclick="yes()">Yes 💕</button>
+<button class="no" onclick="no()">No 🙃</button>
+
+<div id="msg"></div>
+</div>
+
+<div class="card hidden" id="surprise">
+<h1>🎉 Dinner Date Unlocked 🍷</h1>
+<p>
+You said YES ❤️<br><br>
+Get ready for an unforgettable Valentine night 💫<br>
+I can’t wait to celebrate love with you 🌹
+</p>
+</div>
+
+<script>
+let count = 0;
+
+function yes(){
+ document.getElementById("question").classList.add("hidden");
+ document.getElementById("surprise").classList.remove("hidden");
+}
+
+function no(){
+ count++;
+ document.getElementById("msg").innerHTML =
+ `Still trying? 😏<br>No attempts: ${count}`;
+}
+
+function heart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(Math.random()*3+3)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,400);
+</script>
+
+</body>
+</html>
